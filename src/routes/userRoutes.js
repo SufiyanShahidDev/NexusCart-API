@@ -4,7 +4,7 @@ import { signup } from '../controllers/userController.js';
 const userRoutes = express.Router();
 
 
-// user routes --->
+// user routes 
 
 userRoutes.post("/signup", signup)
 
