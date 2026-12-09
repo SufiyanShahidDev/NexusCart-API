@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 3000
 app.use(express.json())
 
 app.get('/', (req, res) => {
-  res.send('Welcome to our MERN stack project')
+  res.send('Hello World!')
 })
 
 // user route
@@ -29,5 +29,5 @@ app.listen(PORT, () => {
   connectDB()
 })
 
-// error middleware
+// error middleware -->
 app.use(errorMiddleware)
