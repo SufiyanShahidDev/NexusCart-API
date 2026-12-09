@@ -9,5 +9,6 @@ const authRoutes = express.Router();
 
 authRoutes.post("/resend-otp", resendOTP)
 authRoutes.post("/verify-otp", verifyOTP)
+authRoutes.post("/forgot-password", forgotPassword)
 
 export default authRoutes

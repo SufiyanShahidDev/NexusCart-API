@@ -91,6 +91,33 @@ const verifyOTP = async (req, res, next) => {
   }
 };
 
+const forgotPassword = async (req,res,next) => {
+    try {
+      const {email} = req.body
+      let user;
+
+      if (email) {
+        user = await User.findOne({email:email})
+      }
+
+      if (!email) {
+        throw new Error("Email is Required")
+      }
+
+      
+        const sixCharPass = await uuidv4().slice(0, 6);
+
+        forgotPassEmail = sendEmailOTP(email, sixCharPass)
+
+        user.forgotPassword = sixCharPass
+
+        await User.save
+
+        successResponse(200, true, "Password sent to email successfully", undefined, null, res)
+    } catch (error) {
+      next(error.message)
+    }
+}
 
 
 export { resendOTP, verifyOTP };
