@@ -1,7 +1,7 @@
 import Product from '../models/product.js'
 import successResponse from '../responseHandler/successResponseHandler.js'
 
-const createProduct =async (req, res, next) => {
+const createProduct = async (req, res, next) => {
     try {
       
         const body = req.body;
